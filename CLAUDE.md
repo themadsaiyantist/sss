@@ -8,7 +8,68 @@ Rules for Claude in this project. Read this first, every session.
 - **Topic** → stability of spring systems
 - **Focus** → linear algebra (matrices, eigenvalues, definiteness), physics comes second
 - **Repo** → private GitHub repo `themadsaiyantist/sss`
-- **Stack** → not decided yet (see STATE.md)
+- **Stack** → Python 3.12 with `uv`, NumPy, SciPy (sparse), matplotlib, PyVista, Typst, python-pptx, `ruff`, `pytest` with `pytest-xdist` (details in step 15 of STATE.md)
+- **`uv` everywhere** → `uv run`, `uv add`, `uvx` only, never plain `pip`, `python` or `venv`
+- **Fastest tools** → always pick the fastest option for each job (Rust based tools like `uv` and `ruff`, compiled libraries, vectorized code)
+- **Cost** → only free or very cheap tools, prefer the most modern option
+- **Deliverables** → a PDF report, a PowerPoint presentation and the code, all in English
+
+## Deliverables workflow
+
+1. **Write** → all PDF and slide content as Markdown first (`report/` and `slides/`)
+2. **Lock** → the user approves the content
+3. **Convert** → only then turn the Markdown into the PDF and the `.pptx`
+
+- **Never** edit the PDF or `.pptx` by hand → change the Markdown and convert again
+
+### Visual placeholders
+
+Images and other visuals are described in `<>` inside the Markdown until the real files exist.
+
+- **Format** → `<type: id | description>`
+- **Example** → `<figure: p1-spring-chain | Three blocks in a row joined by springs, left end fixed to a wall>`
+- **Types** → `figure`, `animation`, `diagram`, `photo`
+- **ID** → part prefix plus short `kebab-case` name, unique across the project, for example `p2-bridge-node-removed`
+- **File** → the ID becomes the file name in `figures/`, for example `figures/p1-spring-chain.png`
+- **Why the colon right after the type** → Markdown previews never mistake `<figure: ...>` for an HTML tag, so the text stays visible
+- **Photos** → only free to use images (for example Wikimedia Commons), with the credit written in the description
+- **Conversion** → every placeholder is swapped for its real file
+
+## Priorities
+
+1. **Math first** → correct, optimized and efficient linear algebra matters most
+2. **Then rendering** → 3D visuals only after the math is settled
+3. **Then polish** → design of the PDF and slides
+
+## Project idea (the user's order)
+
+1. **Part 1** → springs, spring systems and stability, as simple as possible
+2. **Part 2** → a 2D object under forces → force on one node or a group, remove or add a node
+3. **Part 3** → intro to 3D, then 3D objects with the same scenarios
+4. **Part 4** → the Shanghai Tower, built to resist wind and earthquakes
+
+## Teaching style (hard rule)
+
+The PDF and the slides go from zero to hero.
+
+- **Zero start** → assume the reader knows nothing about springs or matrices
+- **One new idea at a time** → each part builds only on what came before
+- **Order for every idea** → intuition → picture → math → code → result
+- **Plain words first** → name the formal term only after the idea is clear
+- **Same thread** → every part reuses `K u = f`, eigenvalues and energy, so the reader sees them grow
+- **Code** → smart and optimized, use libraries freely, the teaching happens in the PDF and slides
+- **Brief** → `docs/task-brief.md` holds the minimum requirements
+
+## Minimum requirements (unordered)
+
+- **Minimum only** → the project must cover all of these, but they are not the whole project
+- **No fixed order** → never plan by the brief's order, the order comes from the user's project idea
+- **The list**
+  - **Displacements** → predict how connected springs move under forces
+  - **Equilibrium** → build `K` and `f`, solve `K u = f`
+  - **Inspect `K`** → symmetry, rank, effect of a fixed end node
+  - **Modes** → eigenvalues and eigenvectors of `K`
+  - **Energy** → `E = ½ uᵀ K u`, compare different forces
 
 ## Core files
 
@@ -21,12 +82,13 @@ These files are crucial. Keep them up to date at all times.
 | `LEARNED.md` | Heavy fails and how they were fixed | Right after a heavy fail is fixed |
 | `Q0.md` | Questions from Claude to the user | Only when the user says to ask |
 | `README.md` | Short intro for humans | The project shape changes |
+| `docs/task-brief.md` | Minimum requirements (unordered), with math notes | The user gives new or changed requirements |
 
 ## Update rules
 
 - **Never delete** old entries in `STATE.md`, `LEARNED.md` or `Q0.md` → mark them done or dropped instead
 - **Same change, same update** → when code or structure changes, update the core files in the same go
-- **Dates** → always absolute, format `YYYY-MM-DD`
+- **Dates** → group entries under a date heading (`### YYYY-MM-DD`), never stamp a date on every single item
 - **New core file** → add it to the table above and to the tree below
 - **Commits** → only when the user asks
 
@@ -34,6 +96,7 @@ These files are crucial. Keep them up to date at all times.
 
 Applies to every file, comment, commit message and chat reply.
 
+- **English only** → everything Claude writes is in English, even when the user's source material is not
 - **Human readable** → plain words, short sentences
 - **Bullets** over paragraphs → one idea per bullet
 - **Numbered lists** → for anything done in order
@@ -51,6 +114,7 @@ Keep the structure clean at all costs.
 - **Root core files** → `UPPERCASE.md` (`CLAUDE.md`, `STATE.md`, `LEARNED.md`, `Q0.md`, `README.md`)
 - **Every other file and folder** → lowercase `kebab-case`, for example `stiffness-matrix.py` or `docs/setup-guide.md`
   - **Exception** → if the chosen language forces a style (Python modules use `snake_case`), follow the language and write it down here
+  - **Python** → every `.py` file and Python package folder uses `snake_case`, for example `stiffness_matrix.py` (Python cannot import names with hyphens)
 - **One purpose per folder** → no loose files at the root besides the core files and config
 - **Temp files** → never in the repo, use the scratchpad or `.gitignore`
 - **Any new folder or rename** → update the tree below in the same go
@@ -59,6 +123,8 @@ Keep the structure clean at all costs.
 
 ```
 sss/
+├── docs/
+│   └── task-brief.md
 ├── .gitignore
 ├── CLAUDE.md
 ├── LEARNED.md
