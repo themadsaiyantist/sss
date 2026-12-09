@@ -47,3 +47,14 @@ Heavy fails and how they were fixed, so they never happen twice.
 - **Why** → Pandoc's math parser only accepts `\\` as a row break, GitHub only survives `\cr`
 - **Fix** → sources keep `\cr` (GitHub previews stay right), the build step swaps `\cr` for `\\` inside math right before Pandoc. Tested: with `\\`, Pandoc turns `bmatrix`, `aligned`, `\underset`, `\lVert`, `\operatorname` and `\frac` into clean Typst math
 - **Rule from now on** → the Phase 8 build script must do this swap, and the PDF build is checked for Pandoc math warnings
+
+#### GitHub refused `\operatorname`, and the check did not see it
+
+- **What broke** → `$\operatorname{rank}(K_{ff})$` in `exp/11-modes-and-stability.md` showed a red error on GitHub: "The following macros are not allowed: operatorname". Same macro in `exp/09` and `exp/10`
+- **Why the check missed it** → GitHub's server only marks math, MathJax draws it later in the browser and refuses some macros there. `check_math_render.py` looked at the server HTML only, so it said `ok`
+- **Fix**
+  1. `\operatorname{rank}` → `\text{rank}`, `\operatorname{diag}` → `\text{diag}` (3 files)
+  2. `check_math_render.py` now has a **macro allowlist**: every macro and environment inside math must be on it, or the file fails
+  3. a **banned list** names known bad macros with their safe swap (`\operatorname` → `\text{...}`, `\underbrace` → `\underset`)
+  4. tested: the old file now fails with "\operatorname is banned", all of `exp/`, `report/` and `slides/` pass
+- **Rule from now on** → only use macros on the allowlist. A new macro goes on it only after it is seen rendering on github.com. Run the check on `exp report slides` before every commit that touches math

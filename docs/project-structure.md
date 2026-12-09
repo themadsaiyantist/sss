@@ -23,7 +23,7 @@ sss/
 ├── scripts/              → scripts that make figures and results
 │   ├── benchmark_core.py      → SuperLU vs CHOLMOD timing
 │   ├── check_exp_examples.py  → runs every code example in a Markdown folder
-│   ├── check_math_render.py   → checks GitHub renders all LaTeX in a Markdown folder
+│   ├── check_math_render.py   → checks GitHub renders all LaTeX in Markdown folders, allowed macros only
 │   └── make_part1_figures.py  → every Part 1 figure and animation
 ├── slides/               → slide content as Markdown (Pandoc slide format)
 │   └── 01-springs.md

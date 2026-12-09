@@ -70,7 +70,7 @@ Images and other visuals are described in `<>` inside the Markdown until the rea
 - **Real numbers** → every example number comes from running the project's code
 - **Runnable** → every Python block in `exp/` must run as is
 - **Map** → `exp/index.md` holds the reading order, the term lookup and the symbol table
-- **Checks before commit** → `uv run scripts/check_exp_examples.py exp` and `uv run scripts/check_math_render.py exp` both pass
+- **Checks before commit** → `uv run scripts/check_exp_examples.py exp` and `uv run scripts/check_math_render.py exp report slides` both pass
 
 ## LaTeX in Markdown (hard rule)
 
@@ -84,6 +84,11 @@ GitHub mangles some LaTeX silently (see `LEARNED.md`). In every Markdown file:
 - **Labels under math** → `\underset{label}{...}`, never `\underbrace{...}_{...}`
 - **Tables** → no `|` inside math, use `\lvert` and `\rVert` style commands
 - **Spacing** → never `\;` (it holds a semicolon), use `\,` or `\quad`
+- **Allowed macros only** → GitHub refuses some macros in the browser (for example `\operatorname`), and no API shows it
+  - **Allowlist** → `ALLOWED_MACROS` in `scripts/check_math_render.py`, anything else fails the check
+  - **Function names** → `\text{rank}`, never `\operatorname{rank}`
+  - **New macro** → see it render on github.com first, then add it to the allowlist
+- **Check** → `uv run scripts/check_math_render.py exp report slides` passes before every commit that touches math
 
 ## Teaching style (hard rule)
 

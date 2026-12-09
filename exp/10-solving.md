@@ -86,7 +86,7 @@ Factoring a sparse matrix can create new nonzeros in $L$ where $K_{ff}$ had zero
 - **The sparse choice** → `SPARSE_SOLVER` in `settings.py`: `"auto"` picks CHOLMOD when it is installed
 - **Same stability test everywhere** → each backend refuses a matrix that is not positive definite
   - **Dense and CHOLMOD** → Cholesky stops by itself on a zero or negative pivot, plus the pivot ratio rule for rounding
-  - **CHOLMOD's `rcond`** → it reports $\left(\dfrac{\min \operatorname{diag} L}{\max \operatorname{diag} L}\right)^2$, which is exactly the pivot ratio
+  - **CHOLMOD's `rcond`** → it reports $\left(\dfrac{\min \text{diag}\, L}{\max \text{diag}\, L}\right)^2$, which is exactly the pivot ratio
   - **SuperLU** → the pivot ratio rule on the diagonal of its $U$
 - **Tested** → every solver test runs on all three backends and checks they agree
 

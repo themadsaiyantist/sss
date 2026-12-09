@@ -32,7 +32,7 @@ The code confirms it: a free triangle has 3 zero eigenvalues, a free tetrahedron
 ### Rank of a free structure
 
 $$
-\operatorname{rank}(K) = \text{number of DOFs} - \text{number of zero modes}
+\text{rank}(K) = \text{number of DOFs} - \text{number of zero modes}
 $$
 
 **Free chain $k = 1, 2, 3$** → 4 DOFs, 1 zero mode (the slide) → rank 3.

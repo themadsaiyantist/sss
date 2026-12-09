@@ -67,7 +67,7 @@ All of these say the same thing. Each is explained in the linked file, this tabl
 | Eigenvalues of $K_{ff}$ | all $> 0$ | `04-eigenvalues.md` |
 | Positive definite | $u^\top K_{ff}\, u > 0$ for every motion | `04-eigenvalues.md` |
 | Energy | every motion stores energy | `12-energy.md` |
-| Rank | $\operatorname{rank}(K_{ff})$ = number of free DOFs | `09-supports-and-rank.md` |
+| Rank | $\text{rank}(K_{ff})$ = number of free DOFs | `09-supports-and-rank.md` |
 | Zero modes | none: no rigid motion, no mechanism | `09-supports-and-rank.md` |
 | Cholesky pivots | all $> 0$ | `10-solving.md` |
 

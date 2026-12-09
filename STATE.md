@@ -247,3 +247,4 @@ Grouped by date, newest date at the bottom.
 - Part 1 content written → introduction, Part 1 report and slides, all math checked on GitHub, figures next
 - found: Pandoc does not read `\cr`, so the build will swap it for `\\` (logged in `LEARNED.md`)
 - Part 1 figures done → `src/sss/viz/` (style and drawing helpers), 9 figures and 1 animation, palette validated for colour blindness
+- fixed: GitHub refused `\operatorname` in `exp/` → swapped for `\text{...}`, math check now enforces a macro allowlist (logged in `LEARNED.md`)
