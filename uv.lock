@@ -568,6 +568,17 @@ wheels = [
 ]
 
 [[package]]
+name = "scikit-sparse"
+version = "0.5.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "packaging" },
+    { name = "scipy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/57/d1/8456849062eb0fa5bcede0d3ca867abd03bde960c47563677ebf32b134bd/scikit_sparse-0.5.1.tar.gz", hash = "sha256:4adece3f378ac9185d17ba93482ea19ba87e55b1088d385f0c24bca8984afc08", size = 107443, upload-time = "2026-11-11T22:38:44.411Z" }
+
+[[package]]
 name = "scipy"
 version = "1.18.1"
 source = { registry = "https://pypi.org/simple" }
@@ -604,6 +615,7 @@ source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy" },
+    { name = "scikit-sparse" },
     { name = "scipy" },
 ]
 
@@ -626,6 +638,7 @@ render = [
 requires-dist = [
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "numpy", specifier = ">=2.5.5" },
+    { name = "scikit-sparse", specifier = ">=0.5.1" },
     { name = "scipy", specifier = ">=1.18.1" },
 ]
 

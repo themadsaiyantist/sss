@@ -33,7 +33,7 @@ Full notes in `docs/task-brief.md`.
 
 ## Status
 
-- **Phase 3** → foundations, `uv` project set up, shared core next
+- **Phase 4** → the shared math core is done and tested, Part 1 content next
 - See `STATE.md` for the full plan and progress
 
 ## Quick start
@@ -48,6 +48,8 @@ uv run pytest
 - `CLAUDE.md` → rules for Claude
 - `STATE.md` → plan and progress
 - `LEARNED.md` → big mistakes and their fixes
+- `PERM.md` → what Claude needs from outside to do better
 - `Q0.md` → open questions
 - `docs/index.md` → map of all docs, start here for setup, structure and versions
+- `exp/index.md` → the math and code explained from zero
 - `docs/task-brief.md` → minimum requirements with math notes

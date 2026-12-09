@@ -6,6 +6,11 @@ How to set up the project and run everything. Every command goes through `uv`.
 
 - **`uv`** → the only tool to install by hand, see [docs.astral.sh/uv](https://docs.astral.sh/uv/)
 - **Python** → not needed by hand, `uv` installs Python 3.12 by itself
+- **SuiteSparse and a C compiler** → needed to build `scikit-sparse` (the fast CHOLMOD solver). In WSL or Ubuntu, from any folder:
+  ```
+  sudo apt update && sudo apt install -y build-essential libsuitesparse-dev
+  ```
+  - **Without them** → the code still works and falls back to SciPy's SuperLU, only slower. To install without it: `uv sync --all-groups --no-install-package scikit-sparse`
 
 ## Setup
 
@@ -24,6 +29,7 @@ How to set up the project and run everything. Every command goes through `uv`.
 | Run a big test suite in parallel | `uv run pytest -n auto` |
 | Check code style | `uv run ruff check` |
 | Fix code style | `uv run ruff check --fix` → `uv run ruff format` |
+| Compare SuperLU and CHOLMOD speed | `uv run scripts/benchmark_core.py` |
 | Add a library | `uv add <name>` |
 | Add a dev tool | `uv add --dev <name>` |
 

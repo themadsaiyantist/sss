@@ -8,9 +8,9 @@ Where the project stands and what comes next.
 
 ## Now
 
-- **Phase** → 3, foundations (project set up with `uv`)
-- **User next** → optional: answer Round 2 in `Q0.md` (defaults apply otherwise)
-- **Claude next** → step 17, the shared core (build `K`, solve, eigenvalues, energy)
+- **Phase** → 4, Part 1 (the shared core is done and explained in `exp/`)
+- **User next** → read `exp/` (start at `exp/index.md`), optional: the `PERM.md` install for faster solves
+- **Claude next** → step 18 onward, Part 1 content for `report/` and `slides/`
 - **Both next** → nothing blocking
 
 ## Steps in order
@@ -90,7 +90,13 @@ Where the project stands and what comes next.
       - `src/sss/` → the Python package (shared core and one module per part)
       - `scripts/` → scripts that make the figures
       - `tests/` → tests for the math
-17. [ ] **Claude** → shared core used by every part
+17. [x] **Claude** → shared core used by every part
+    - **Done** → `src/sss/core/` (system, assembly, supports, solver, spectrum, energy, settings) and `src/sss/models/chain.py`
+    - **Tests** → 57 pass in about 0.1 s, dense and sparse paths checked against each other and against exact formulas
+    - **Speed** → 180,000 DOFs: build `K` 0.17 s, solve 1.5 s, 6 modes 5.2 s (`scripts/benchmark_core.py`)
+    - **Explained** → `exp/`, 13 files from zero, every example runs
+    - **Next upgrade** → CHOLMOD for faster sparse solves, waiting on `PERM.md`
+    - **Upgrade done** → CHOLMOD is the default sparse backend (`core/factor.py`), SuperLU the fallback, 84 tests on 3 backends, solves about 2× faster (`exp/10-solving.md`)
     - assemble `K` from springs (1D, 2D, 3D with the same code)
     - fix nodes, solve `K u = f`
     - eigenvalues and eigenvectors, rank, symmetry check
@@ -115,7 +121,8 @@ Goal → anyone can follow, no prior knowledge needed. Covers every minimum requ
 
 Goal → same ideas, now in a plane. Each node moves in `x` and `y`.
 
-26. [ ] **Both** → pick the 2D object (for example a simple truss, a small bridge or a square grid)
+26. [x] **Both** → pick the 2D object (for example a simple truss, a small bridge or a square grid)
+    - **Decision** → a small truss bridge (see `docs/decisions.md`)
 27. [ ] **Claude** → 2D `K` → 2 values per node, springs point in any direction
 28. [ ] **Claude** → scenarios
     - force on a single node
@@ -161,11 +168,37 @@ Goal → a real building, designed against wind and earthquakes, explained with 
 46. [ ] **Both** → checklist → every minimum requirement from `docs/task-brief.md` is covered
 47. [ ] **User** → final review
 
+### Phase 9: Interactive explorer
+
+Goal → the user can play with the spring systems live. Starts only after the math (Phases 3 to 7) is done.
+
+48. [ ] **Both** → pick the tool
+    - **Candidate 1** → marimo, a reactive Python notebook that reuses `src/sss/` directly and exports to a web page
+    - **Candidate 2** → a custom web UI, built with help from Codex if needed
+49. [ ] **Claude** → sliders and clicks → change forces, stiffness, fixed nodes, add or remove nodes → see displacements, modes and energy update live
+    - **Single node** → add, remove, move (drag) and tweak (stiffness of its springs, force, support)
+    - **Group of nodes** → a selector (box or lasso) → apply a force, move, delete or change stiffness for the whole group
+50. [ ] **Claude** → one view per part: 1D chain, 2D bridge, 3D object, Shanghai Tower
+51. [ ] **Both** → decide how it shows up in the presentation (live demo, video or link)
+52. [ ] **User** → review the explorer
+
+### Phase 10: Edge cases
+
+Goal → cover interesting edge cases, in 2D and 3D.
+
+- **When** → after the math, the explanations and everything else are done. It is the last thing before the conclusion of the report and slides (the conclusion itself is written in Phase 8)
+- **Trigger** → the user says when and on what, Claude does not start it alone
+
+53. [ ] **User** → say when, and which edge cases
+54. [ ] **Claude** → model, solve and explain each edge case in 2D and in 3D
+55. [ ] **Claude** → figures, report section and slides, written as Markdown
+56. [ ] **User** → review the edge cases
+
 ## Waiting for Q0
 
 Questions Claude will ask in `Q0.md` once the user says go.
 
-- **Status** → asked, see `Q0.md` Round 1 (answered) and Round 2 (defaults)
+- **Status** → asked and answered, see `docs/decisions.md`
 
 - **Stack** → is the proposal in step 15 ok?
 - **Language of the deliverables** → are the PDF and slides in English too?
@@ -191,3 +224,15 @@ Grouped by date, newest date at the bottom.
 - dates removed from single items, log and LEARNED now grouped by date
 - `uv` project set up (step 16) → Python 3.12.8, NumPy, SciPy, matplotlib, PyVista, Pandoc, Typst, python-pptx, ruff, pytest
 - docs written: entry map, getting started, project structure, versions
+- `Q0.md` Round 2 answered → 2D object is a truss bridge, animations yes, plus an interactive explorer after the math (Phase 9)
+- rule added: Codex may help with UI and image generation when needed
+- rule added: Q files hold open questions only, answers move to `docs/decisions.md` (Rounds 1 and 2 moved there)
+- step 17 done → shared core in `src/sss/core/`, 57 tests, benchmark up to 180,000 DOFs
+- `exp/` written → 13 files that explain the math and code from zero, no repeats inside `exp/`, every example runs
+- `PERM.md` created → first entry: CHOLMOD (needs `sudo apt install build-essential libsuitesparse-dev`)
+- simulator wishes recorded in step 49 → add, remove, move, tweak a node, and a group selector
+- rule added: LaTeX for pretty math, Codex for images
+- CHOLMOD installed (user ran `apt`) → `scikit-sparse` 0.5.1, new `core/factor.py` with three backends, 84 tests, solves about 2× faster than SuperLU
+- Phase 10 added → edge cases in 2D and 3D, last before the conclusion, started only when the user says so
+- rule added: every `PERM.md` need is also asked for in the **Next** section of the chat reply
+- rule changed: Claude commits and pushes every meaningful change without asking

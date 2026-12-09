@@ -39,7 +39,8 @@ Images and other visuals are described in `<>` inside the Markdown until the rea
 
 1. **Math first** → correct, optimized and efficient linear algebra matters most
 2. **Then rendering** → 3D visuals only after the math is settled
-3. **Then polish** → design of the PDF and slides
+3. **Then interactive** → a live explorer of the spring systems (Phase 9 in STATE.md)
+4. **Then polish** → design of the PDF and slides
 
 ## Project idea (the user's order)
 
@@ -47,6 +48,21 @@ Images and other visuals are described in `<>` inside the Markdown until the rea
 2. **Part 2** → a 2D object under forces → force on one node or a group, remove or add a node
 3. **Part 3** → intro to 3D, then 3D objects with the same scenarios
 4. **Part 4** → the Shanghai Tower, built to resist wind and earthquakes
+
+## Helpers
+
+- **Codex** → may be used through the Codex plugin when a polished UI or generated images are needed
+- **LaTeX** → pretty math: formulas in `report/` and `slides/` are written in LaTeX (`$...$` inline, `$$...$$` display), Pandoc carries them into Typst and PowerPoint
+- **Generated images** → only for illustrations and diagrams, never as fake photos of the real Shanghai Tower
+- **Real photos** → free to use sources only, with credit
+
+## Explanations (`exp/`)
+
+- **Zero knowledge** → assume the reader knows nothing, not even what a vector is
+- **No repeats inside `exp/`** → each idea is explained in exactly one file, other files link to it
+- **Real numbers** → every example number comes from running the project's code
+- **Runnable** → every Python block in `exp/` must run as is
+- **Map** → `exp/index.md` holds the reading order, the term lookup and the symbol table
 
 ## Teaching style (hard rule)
 
@@ -80,21 +96,29 @@ These files are crucial. Keep them up to date at all times.
 | `CLAUDE.md` | Rules for Claude, folder tree | A rule, file or folder changes |
 | `STATE.md` | Plan, progress, who does what | A step is done, added or changed |
 | `LEARNED.md` | Heavy fails and how they were fixed | Right after a heavy fail is fixed |
-| `Q0.md` | Questions from Claude to the user | Only when the user says to ask |
+| `PERM.md` | What Claude needs from outside (service, install, access) and what it would improve | As soon as a need shows up, and when one is met |
+| `Q0.md` | Open questions from Claude to the user, never answers | Only when the user says to ask, and when an answer comes in |
 | `README.md` | Short intro for humans | The project shape changes |
 | `docs/task-brief.md` | Minimum requirements (unordered), with math notes | The user gives new or changed requirements |
 | `docs/index.md` | Map of all docs, where to start reading | A doc is added or removed |
 | `docs/project-structure.md` | Folder tree, what goes where and why | Any file or folder is added, moved or renamed |
 | `docs/versions.md` | Exact versions of Python, tools and libraries | A library is added or upgraded |
 | `docs/getting-started.md` | Setup and everyday commands | A command or setup step changes |
+| `docs/decisions.md` | Every answer the user gave, grouped by date | An answer comes in |
+| `exp/` | The math and code explained from zero, one idea per file | Code or math changes |
 
 ## Update rules
 
-- **Never delete** old entries in `STATE.md`, `LEARNED.md` or `Q0.md` → mark them done or dropped instead
+- **Never delete** old entries in `STATE.md`, `LEARNED.md`, `PERM.md` or `docs/decisions.md` → mark them done or dropped instead
+- **`PERM.md`** → any service, install or access Claude needs goes there right away: what is needed, how to get it, what it improves over now. Not phrased as "can I", and always the best, most efficient option
+- **Asking for it** → every need written in `PERM.md` is also asked for in the **Next** section at the end of Claude's chat reply
+- **Q files** (`Q0.md` and any later `Qx.md`) → open questions only, never answers → once answered, move the question and answer to `docs/decisions.md` and remove them from the Q file
 - **Same change, same update** → when code or structure changes, update the core files in the same go
 - **Dates** → group entries under a date heading (`### YYYY-MM-DD`), never stamp a date on every single item
 - **New core file** → add it to the table above and to the tree below
-- **Commits** → only when the user asks
+- **Commits** → commit and push on every meaningful change, without asking (user rule)
+  - **Message** → short summary line, a body that says what and why, and the co-author line
+  - **Never** commit secrets or `.env` files
 
 ## Writing style (hard rule)
 
@@ -115,7 +139,7 @@ Applies to every file, comment, commit message and chat reply.
 
 Keep the structure clean at all costs.
 
-- **Root core files** → `UPPERCASE.md` (`CLAUDE.md`, `STATE.md`, `LEARNED.md`, `Q0.md`, `README.md`)
+- **Root core files** → `UPPERCASE.md` (`CLAUDE.md`, `STATE.md`, `LEARNED.md`, `PERM.md`, `Q0.md`, `README.md`)
 - **Every other file and folder** → lowercase `kebab-case`, for example `stiffness-matrix.py` or `docs/setup-guide.md`
   - **Exception** → if the chosen language forces a style (Python modules use `snake_case`), follow the language and write it down here
   - **Python** → every `.py` file and Python package folder uses `snake_case`, for example `stiffness_matrix.py` (Python cannot import names with hyphens)

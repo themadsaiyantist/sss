@@ -20,8 +20,10 @@ The exact versions used in the project.
 | NumPy | 2.5.5 | Vectors, matrices, dense linear algebra |
 | SciPy | 1.18.1 | Sparse matrices, sparse solvers, `eigsh` for eigenvalues |
 | matplotlib | 3.11.2 | 2D figures and simple animations |
+| scikit-sparse | 0.5.1 | CHOLMOD sparse Cholesky, the default solver for big systems |
 
 - **BLAS and LAPACK** → OpenBLAS 0.3.34 (comes with NumPy and SciPy, uses every CPU core)
+- **SuiteSparse** → 7.12.2, a system library (installed with `apt`, see `getting-started.md`), used by scikit-sparse
 
 ## Dev tools (group `dev`, installed by default)
 

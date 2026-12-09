@@ -6,25 +6,34 @@ Where every file goes and why. If a file has no clear home here, the structure g
 
 ```
 sss/
-├── docs/                 → how the project works
+├── docs/                 → how the project works (tools, structure, decisions)
+│   ├── decisions.md
 │   ├── getting-started.md
 │   ├── index.md
 │   ├── project-structure.md
 │   ├── task-brief.md
 │   └── versions.md
+├── exp/                  → the math and code explained from zero
+│   ├── index.md          → reading order, term lookup, symbols
+│   └── 01-vectors.md ... 13-code-map.md
 ├── figures/              → images and animations made by the code
 ├── report/               → PDF content as Markdown
 ├── scripts/              → scripts that make figures and results
+│   └── benchmark_core.py
 ├── slides/               → slide content as Markdown
 ├── src/
 │   └── sss/              → the Python package
-│       └── __init__.py
-├── tests/                → tests for the math
-│   └── test_package.py
+│       ├── __init__.py   → the public API
+│       ├── core/         → the engine: system, assembly, supports, factor, solver, spectrum, energy, settings
+│       └── models/       → ready made structures: chain.py
+├── tests/                → tests for the math, one file per core module
+│   ├── conftest.py       → shared test systems, dense and sparse switch
+│   └── test_*.py
 ├── .gitignore
 ├── .python-version       → Python version for uv (3.12)
 ├── CLAUDE.md
 ├── LEARNED.md
+├── PERM.md
 ├── pyproject.toml        → project settings, libraries, tool config
 ├── Q0.md
 ├── README.md
@@ -36,7 +45,7 @@ sss/
 
 ### Root
 
-- **Core files** → `CLAUDE.md`, `STATE.md`, `LEARNED.md`, `Q0.md`, `README.md`
+- **Core files** → `CLAUDE.md`, `STATE.md`, `LEARNED.md`, `PERM.md`, `Q0.md`, `README.md`
   - **Why** → they guide the whole project, so they sit on top where they are seen first
 - **Config** → `pyproject.toml`, `uv.lock`, `.python-version`, `.gitignore`
   - **Why** → tools look for them at the root
@@ -45,8 +54,8 @@ sss/
 ### `src/sss/`
 
 - **What** → all reusable Python code
-  - shared core: build `K`, fix nodes, solve, eigenvalues, energy
-  - one module per part: 1D chain, 2D object, 3D object, Shanghai Tower
+  - `core/` → the shared engine: build `K`, fix nodes, solve, eigenvalues, energy
+  - `models/` → one module per structure: 1D chain, 2D bridge, 3D object, Shanghai Tower
 - **Why `src/`** → the tests run against the installed package, not loose files, which catches import mistakes early
 
 ### `scripts/`
@@ -78,6 +87,13 @@ sss/
 - **What** → the slide content as Markdown, one file per part
 - **Why** → same as `report/`, converted to `.pptx` at the end
 - **Naming** → same names as `report/`
+
+### `exp/`
+
+- **What** → the math and the code explained from zero, one idea per file, numbered in reading order
+- **Why** → anyone can learn the whole project step by step, and every idea has exactly one home
+- **Naming** → `NN-topic.md`, the number is the reading order
+- **Different from `report/`** → `exp/` is for understanding the work, `report/` is the polished deliverable
 
 ### `docs/`
 
