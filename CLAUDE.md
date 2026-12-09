@@ -83,6 +83,10 @@ These files are crucial. Keep them up to date at all times.
 | `Q0.md` | Questions from Claude to the user | Only when the user says to ask |
 | `README.md` | Short intro for humans | The project shape changes |
 | `docs/task-brief.md` | Minimum requirements (unordered), with math notes | The user gives new or changed requirements |
+| `docs/index.md` | Map of all docs, where to start reading | A doc is added or removed |
+| `docs/project-structure.md` | Folder tree, what goes where and why | Any file or folder is added, moved or renamed |
+| `docs/versions.md` | Exact versions of Python, tools and libraries | A library is added or upgraded |
+| `docs/getting-started.md` | Setup and everyday commands | A command or setup step changes |
 
 ## Update rules
 
@@ -117,18 +121,9 @@ Keep the structure clean at all costs.
   - **Python** → every `.py` file and Python package folder uses `snake_case`, for example `stiffness_matrix.py` (Python cannot import names with hyphens)
 - **One purpose per folder** → no loose files at the root besides the core files and config
 - **Temp files** → never in the repo, use the scratchpad or `.gitignore`
-- **Any new folder or rename** → update the tree below in the same go
+- **Any new folder or rename** → update the tree in `docs/project-structure.md` in the same go
 
 ## Current tree
 
-```
-sss/
-├── docs/
-│   └── task-brief.md
-├── .gitignore
-├── CLAUDE.md
-├── LEARNED.md
-├── Q0.md
-├── README.md
-└── STATE.md
-```
+- **Lives in** → `docs/project-structure.md`, with what goes where and why
+- **Any new file, folder or rename** → update that tree in the same go

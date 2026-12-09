@@ -33,8 +33,15 @@ Full notes in `docs/task-brief.md`.
 
 ## Status
 
-- **Phase 0** → setup done
+- **Phase 3** → foundations, `uv` project set up, shared core next
 - See `STATE.md` for the full plan and progress
+
+## Quick start
+
+```
+uv sync --all-groups
+uv run pytest
+```
 
 ## Files
 
@@ -42,4 +49,5 @@ Full notes in `docs/task-brief.md`.
 - `STATE.md` → plan and progress
 - `LEARNED.md` → big mistakes and their fixes
 - `Q0.md` → open questions
+- `docs/index.md` → map of all docs, start here for setup, structure and versions
 - `docs/task-brief.md` → minimum requirements with math notes

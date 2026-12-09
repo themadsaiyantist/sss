@@ -8,9 +8,9 @@ Where the project stands and what comes next.
 
 ## Now
 
-- **Phase** → 3, foundations (scope locked, stack decided)
-- **User next** → optional: answer Round 2 in `Q0.md` (defaults apply otherwise), say commit when you want it on GitHub
-- **Claude next** → step 16, set up the folder structure, environment and dependencies
+- **Phase** → 3, foundations (project set up with `uv`)
+- **User next** → optional: answer Round 2 in `Q0.md` (defaults apply otherwise)
+- **Claude next** → step 17, the shared core (build `K`, solve, eigenvalues, energy)
 - **Both next** → nothing blocking
 
 ## Steps in order
@@ -79,7 +79,9 @@ Where the project stands and what comes next.
       - **Tests** → pytest
       - **PDF** → Typst (simple source, strong math), LaTeX if the course asks for it
       - **Slides** → python-pptx, built from the same figures as the PDF
-16. [ ] **Claude** → set up the folder structure, environment and dependencies
+16. [x] **Claude** → set up the folder structure, environment and dependencies
+    - **Done** → `uv` package project, Python 3.12.8, all libraries installed, smoke tests pass, `ruff` clean
+    - **Docs** → `docs/index.md`, `docs/getting-started.md`, `docs/project-structure.md`, `docs/versions.md`
     - **Planned tree**
       - `docs/` → project notes, like the brief
       - `report/` → PDF content as Markdown, one file per part
@@ -187,3 +189,5 @@ Grouped by date, newest date at the bottom.
 - visuals in the Markdown are written as placeholders `<type: id | description>`, rules in `CLAUDE.md`
 - Python set to 3.12, rule added: `uv` everywhere, fastest tool for every job
 - dates removed from single items, log and LEARNED now grouped by date
+- `uv` project set up (step 16) → Python 3.12.8, NumPy, SciPy, matplotlib, PyVista, Pandoc, Typst, python-pptx, ruff, pytest
+- docs written: entry map, getting started, project structure, versions
