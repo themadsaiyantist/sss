@@ -72,6 +72,7 @@ GitHub mangles some LaTeX silently (see `LEARNED.md`). In every Markdown file:
 - **Inline** → `$...$` only for simple math: no `&`, no matrices, no row breaks
 - **Display** → `$$` on its own line, math, `$$` on its own line
 - **Row breaks** → `\cr`, never `\\`
+  - **Pandoc does not know `\cr`** → the PDF and slide build swaps `\cr` for `\\` inside math just before Pandoc runs. The Markdown sources always keep `\cr`
 - **Inside `$$`** → no blank lines, no line holding only an operator like `=` or `+`
 - **Labels under math** → `\underset{label}{...}`, never `\underbrace{...}_{...}`
 - **Tables** → no `|` inside math, use `\lvert` and `\rVert` style commands

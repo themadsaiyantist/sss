@@ -40,3 +40,10 @@ Heavy fails and how they were fixed, so they never happen twice.
   4. `\underset{label}{...}` instead of `\underbrace{...}_{label}`
   5. `scripts/check_math_render.py` renders every file through GitHub's own API and fails on any math it did not pick up
 - **Rule from now on** → after any change to math in Markdown, run `uv run scripts/check_math_render.py <folder>` and only commit when every file says `ok`
+
+#### Pandoc does not understand `\cr`
+
+- **What broke** → the `\cr` fix for GitHub makes Pandoc fail on every matrix (`unexpected "\\"`), so the PDF and slides would show raw TeX
+- **Why** → Pandoc's math parser only accepts `\\` as a row break, GitHub only survives `\cr`
+- **Fix** → sources keep `\cr` (GitHub previews stay right), the build step swaps `\cr` for `\\` inside math right before Pandoc. Tested: with `\\`, Pandoc turns `bmatrix`, `aligned`, `\underset`, `\lVert`, `\operatorname` and `\frac` into clean Typst math
+- **Rule from now on** → the Phase 8 build script must do this swap, and the PDF build is checked for Pandoc math warnings

@@ -17,12 +17,15 @@ sss/
 │   ├── index.md          → reading order, term lookup, symbols
 │   └── 01-vectors.md ... 13-code-map.md
 ├── figures/              → images and animations made by the code
-├── report/               → PDF content as Markdown
+├── report/               → PDF content as Markdown, one file per part
+│   ├── 00-introduction.md
+│   └── 01-springs.md
 ├── scripts/              → scripts that make figures and results
 │   ├── benchmark_core.py      → SuperLU vs CHOLMOD timing
 │   ├── check_exp_examples.py  → runs every code example in a Markdown folder
 │   └── check_math_render.py   → checks GitHub renders all LaTeX in a Markdown folder
-├── slides/               → slide content as Markdown
+├── slides/               → slide content as Markdown (Pandoc slide format)
+│   └── 01-springs.md
 ├── src/
 │   └── sss/              → the Python package
 │       ├── __init__.py   → the public API
@@ -82,13 +85,14 @@ sss/
 
 - **What** → the PDF content as Markdown, one file per part
 - **Why** → content is locked as Markdown first, converted to PDF at the end
-- **Naming** → `part-1-springs.md`, `part-2-2d-object.md` and so on
+- **Naming** → `NN-topic.md`, the number is the order in the PDF: `00-introduction.md`, `01-springs.md`, `02-bridge.md`, `03-3d-objects.md`, `04-shanghai-tower.md`, `05-edge-cases.md`, `06-conclusion.md`
 
 ### `slides/`
 
 - **What** → the slide content as Markdown, one file per part
 - **Why** → same as `report/`, converted to `.pptx` at the end
 - **Naming** → same names as `report/`
+- **Format** → `##` starts a slide, `::: notes` holds the speaker notes
 
 ### `exp/`
 

@@ -8,9 +8,9 @@ Where the project stands and what comes next.
 
 ## Now
 
-- **Phase** → 4, Part 1 (the shared core is done and explained in `exp/`)
-- **User next** → read `exp/` (start at `exp/index.md`), optional: the `PERM.md` install for faster solves
-- **Claude next** → step 18 onward, Part 1 content for `report/` and `slides/`
+- **Phase** → 4, Part 1 (content written, figures next)
+- **User next** → review Part 1: `report/00-introduction.md`, `report/01-springs.md`, `slides/01-springs.md` (step 25)
+- **Claude next** → step 24, the Part 1 figures from code (`scripts/make_part1_figures.py`)
 - **Both next** → nothing blocking
 
 ## Steps in order
@@ -107,14 +107,19 @@ Where the project stands and what comes next.
 
 Goal → anyone can follow, no prior knowledge needed. Covers every minimum requirement.
 
-18. [ ] **Claude** → one spring: Hooke's law `F = k x`, stored energy `½ k x²`, everyday examples
-19. [ ] **Claude** → a 1D chain of springs → build `K` and `f`, solve `K u = f`, predict displacements
-20. [ ] **Claude** → inspect `K` → symmetry, rank, free chain vs fixed end node
-21. [ ] **Claude** → eigenvalues and eigenvectors → soft and stiff modes, what a zero eigenvalue means
-22. [ ] **Claude** → elastic energy with the quadratic form → compare different forces
-23. [ ] **Claude** → what "stable" means in matrix language → positive definite `K`
+18. [x] **Claude** → one spring: Hooke's law `F = k x`, stored energy `½ k x²`, everyday examples
+19. [x] **Claude** → a 1D chain of springs → build `K` and `f`, solve `K u = f`, predict displacements
+20. [x] **Claude** → inspect `K` → symmetry, rank, free chain vs fixed end node
+21. [x] **Claude** → eigenvalues and eigenvectors → soft and stiff modes, what a zero eigenvalue means
+22. [x] **Claude** → elastic energy with the quadratic form → compare different forces
+23. [x] **Claude** → what "stable" means in matrix language → positive definite `K`
 24. [ ] **Claude** → figures, report section and slides for Part 1
     - **Update** → written as Markdown in `report/` and `slides/`, no conversion yet
+    - [x] **Report** → `report/00-introduction.md` (added: the zero start, roadmap, where each requirement is answered) and `report/01-springs.md`
+    - [x] **Slides** → `slides/01-springs.md`, 17 slides with speaker notes
+    - [ ] **Figures** → 9 placeholders to turn into real files in `figures/`
+    - **Units** → `k` in kN/m and forces in N, so motions come out in mm
+    - **Extra finding** → fixing the right end (next to the stiff spring) makes the chain stiffer than fixing the left end, both ends almost 7 times stiffer
 25. [ ] **User** → review Part 1
 
 ### Phase 5: Part 2, a 2D object
@@ -239,3 +244,5 @@ Grouped by date, newest date at the bottom.
 - `exp/` math converted to LaTeX, checked through GitHub's own renderer, all 14 files pass
 - first `LEARNED.md` entry: GitHub silently mangles some LaTeX, fixed with `\cr` row breaks and a render check script
 - new scripts: `check_exp_examples.py`, `check_math_render.py`
+- Part 1 content written → introduction, Part 1 report and slides, all math checked on GitHub, figures next
+- found: Pandoc does not read `\cr`, so the build will swap it for `\\` (logged in `LEARNED.md`)
