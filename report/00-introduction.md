@@ -10,7 +10,7 @@ That is the idea this whole project builds on:
 - **Springs are simple** → one law, one number per spring
 - **Many springs together are not simple** → but linear algebra handles them all at once
 
-<figure: p0-structure-as-springs | Left: a photo style drawing of a small steel truss bridge. Right: the same bridge drawn as dots (joints) connected by zigzag springs (bars). An arrow between them reads "model">
+<figure: p0-structure-as-springs | Left: a small truss bridge drawn with solid grey bars on two supports. Right: the same bridge with every bar replaced by a blue zigzag spring and every joint by a dot. The word "model" with an arrow sits between them>
 
 ## One equation
 

@@ -16,21 +16,23 @@ sss/
 ├── exp/                  → the math and code explained from zero
 │   ├── index.md          → reading order, term lookup, symbols
 │   └── 01-vectors.md ... 13-code-map.md
-├── figures/              → images and animations made by the code
+├── figures/              → images and animations made by the code (`p0-*`, `p1-*` and so on)
 ├── report/               → PDF content as Markdown, one file per part
 │   ├── 00-introduction.md
 │   └── 01-springs.md
 ├── scripts/              → scripts that make figures and results
 │   ├── benchmark_core.py      → SuperLU vs CHOLMOD timing
 │   ├── check_exp_examples.py  → runs every code example in a Markdown folder
-│   └── check_math_render.py   → checks GitHub renders all LaTeX in a Markdown folder
+│   ├── check_math_render.py   → checks GitHub renders all LaTeX in a Markdown folder
+│   └── make_part1_figures.py  → every Part 1 figure and animation
 ├── slides/               → slide content as Markdown (Pandoc slide format)
 │   └── 01-springs.md
 ├── src/
 │   └── sss/              → the Python package
 │       ├── __init__.py   → the public API
 │       ├── core/         → the engine: system, assembly, supports, factor, solver, spectrum, energy, settings
-│       └── models/       → ready made structures: chain.py
+│       ├── models/       → ready made structures: chain.py
+│       └── viz/          → figure style (validated palette) and drawing helpers (springs, walls, nodes, forces, matrices)
 ├── tests/                → tests for the math, one file per core module
 │   ├── conftest.py       → shared test systems, dense and sparse switch
 │   └── test_*.py
@@ -68,6 +70,7 @@ sss/
 - **What** → short scripts that use `src/sss/` to make figures and numbers
 - **Why** → keeps the package clean, scripts are the "run this to get that" layer
 - **Rule** → one script per figure group, named after the part, for example `make_part1_figures.py`
+- **Figures come only from scripts** → never edit a figure by hand, change the script and run it again
 
 ### `tests/`
 

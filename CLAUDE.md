@@ -49,6 +49,13 @@ Images and other visuals are described in `<>` inside the Markdown until the rea
 3. **Part 3** → intro to 3D, then 3D objects with the same scenarios
 4. **Part 4** → the Shanghai Tower, built to resist wind and earthquakes
 
+## Figures
+
+- **Made by code** → `scripts/make_partN_figures.py` writes into `figures/`, file names equal the placeholder IDs
+- **One look** → `src/sss/viz/style.py`: the validated categorical palette in fixed order, ink colours for all text, thin marks
+- **Numbers from the engine** → a figure never hardcodes a result, it computes it with `sss`
+- **Look before commit** → open every new or changed figure and check for overlaps, cut off labels and hidden marks
+
 ## Helpers
 
 - **Codex** → may be used through the Codex plugin when a polished UI or generated images are needed

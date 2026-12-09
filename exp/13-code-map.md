@@ -16,8 +16,11 @@ src/sss/
 │   ├── solver.py        → solves K u = f, catches unstable systems
 │   ├── spectrum.py      → eigenvalues, modes, symmetry, rank, stability
 │   └── energy.py        → elastic energy, total and per spring
-└── models/              → ready made structures, one file each
-    └── chain.py         → a 1D chain of springs
+├── models/              → ready made structures, one file each
+│   └── chain.py         → a 1D chain of springs
+└── viz/                 → figures: shared style and drawing helpers
+    ├── style.py         → validated palette, ink colours, matplotlib defaults
+    └── draw.py          → springs, walls, nodes, forces, matrices
 ```
 
 | File | Idea | Explained in |

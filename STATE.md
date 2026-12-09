@@ -8,9 +8,9 @@ Where the project stands and what comes next.
 
 ## Now
 
-- **Phase** → 4, Part 1 (content written, figures next)
-- **User next** → review Part 1: `report/00-introduction.md`, `report/01-springs.md`, `slides/01-springs.md` (step 25)
-- **Claude next** → step 24, the Part 1 figures from code (`scripts/make_part1_figures.py`)
+- **Phase** → 4, Part 1 (content and figures done)
+- **User next** → review Part 1 (step 25): `report/00-introduction.md`, `report/01-springs.md`, `slides/01-springs.md`, and the images in `figures/`
+- **Claude next** → after the review, Part 2: the 2D truss bridge (step 27)
 - **Both next** → nothing blocking
 
 ## Steps in order
@@ -113,11 +113,11 @@ Goal → anyone can follow, no prior knowledge needed. Covers every minimum requ
 21. [x] **Claude** → eigenvalues and eigenvectors → soft and stiff modes, what a zero eigenvalue means
 22. [x] **Claude** → elastic energy with the quadratic form → compare different forces
 23. [x] **Claude** → what "stable" means in matrix language → positive definite `K`
-24. [ ] **Claude** → figures, report section and slides for Part 1
+24. [x] **Claude** → figures, report section and slides for Part 1
     - **Update** → written as Markdown in `report/` and `slides/`, no conversion yet
     - [x] **Report** → `report/00-introduction.md` (added: the zero start, roadmap, where each requirement is answered) and `report/01-springs.md`
     - [x] **Slides** → `slides/01-springs.md`, 17 slides with speaker notes
-    - [ ] **Figures** → 9 placeholders to turn into real files in `figures/`
+    - [x] **Figures** → 9 PNG figures and 1 GIF animation in `figures/`, made by `scripts/make_part1_figures.py`, each one opened and checked by eye
     - **Units** → `k` in kN/m and forces in N, so motions come out in mm
     - **Extra finding** → fixing the right end (next to the stiff spring) makes the chain stiffer than fixing the left end, both ends almost 7 times stiffer
 25. [ ] **User** → review Part 1
@@ -246,3 +246,4 @@ Grouped by date, newest date at the bottom.
 - new scripts: `check_exp_examples.py`, `check_math_render.py`
 - Part 1 content written → introduction, Part 1 report and slides, all math checked on GitHub, figures next
 - found: Pandoc does not read `\cr`, so the build will swap it for `\\` (logged in `LEARNED.md`)
+- Part 1 figures done → `src/sss/viz/` (style and drawing helpers), 9 figures and 1 animation, palette validated for colour blindness

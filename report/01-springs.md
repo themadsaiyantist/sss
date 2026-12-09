@@ -194,7 +194,7 @@ To hold the chain in shape $v$, you need a force in the very same shape, $\lambd
 
 <figure: p1-modes | Three rows, one per mode. Each row shows the chain with arrows on nodes 1 to 3, arrow length and direction from the table. Row labels give the eigenvalue. Mode 1 arrows all point right and grow, mode 3 arrows alternate>
 
-<animation: p1-modes-animated | The chain oscillating back and forth in each of the three mode shapes, side by side, the softest mode moving most slowly>
+<animation: p1-modes-animated | The held chain shown three times, one per mode, each vibrating in its own mode shape. The softest mode moves most slowly (speeds rounded to 1, 3 and 5 so the loop is seamless)>
 
 ### Why soft modes rule
 
