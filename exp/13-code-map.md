@@ -23,10 +23,10 @@ src/sss/
 | File | Idea | Explained in |
 |---|---|---|
 | `system.py` | nodes, springs, DOFs, stretch | `06-spring-systems.md`, `07-stiffness-matrix.md` |
-| `assembly.py` | `K`, spring block `B = k e eᵀ` | `07-stiffness-matrix.md` |
-| `supports.py` | supports, `K_ff` | `09-supports-and-rank.md` |
+| `assembly.py` | $K$, spring block $B = k\, e e^\top$ | `07-stiffness-matrix.md` |
+| `supports.py` | supports, $K_{ff}$ | `09-supports-and-rank.md` |
 | `factor.py` | Cholesky, CHOLMOD, SuperLU, pivots | `10-solving.md` |
-| `solver.py` | `K u = f`, reactions | `10-solving.md` |
+| `solver.py` | $Ku = f$, reactions | `10-solving.md` |
 | `spectrum.py` | symmetry, rank, modes, stability | `08-properties-of-k.md`, `09-supports-and-rank.md`, `11-modes-and-stability.md` |
 | `energy.py` | quadratic form, energy per spring | `12-energy.md` |
 | `chain.py` | the 1D chain | `06-spring-systems.md` |
@@ -78,9 +78,9 @@ modes(line, held).values  # [0.258, 3.0, 7.742]
 |---|---|---|---|
 | `DENSE_MAX_DOFS` | 500 | dense or sparse methods | `10-solving.md` |
 | `SPARSE_SOLVER` | `"auto"` | CHOLMOD when installed, else SuperLU | `10-solving.md` |
-| `PIVOT_TOL` | `10⁻¹⁰` | zero pivot means unstable | `10-solving.md` |
-| `ZERO_EIGEN_TOL` | `10⁻⁹` | zero eigenvalue | `08-properties-of-k.md` |
-| `SYMMETRY_TOL` | `10⁻¹²` | symmetry check | `08-properties-of-k.md` |
+| `PIVOT_TOL` | $10^{-10}$ | zero pivot means unstable | `10-solving.md` |
+| `ZERO_EIGEN_TOL` | $10^{-9}$ | zero eigenvalue | `08-properties-of-k.md` |
+| `SYMMETRY_TOL` | $10^{-12}$ | symmetry check | `08-properties-of-k.md` |
 
 ## Tests: the proofs
 
@@ -89,8 +89,8 @@ modes(line, held).values  # [0.258, 3.0, 7.742]
 | File | What it proves |
 |---|---|
 | `test_system.py` | bad input is refused, DOF numbering, stretch only counts along the spring |
-| `test_assembly.py` | `K` by hand, 45° block by hand, rows sum to zero, rotation does not change eigenvalues, the fast build equals a plain loop |
-| `test_supports.py` | pin and roller masks, `K_ff` by hand |
+| `test_assembly.py` | $K$ by hand, 45° block by hand, rows sum to zero, rotation does not change eigenvalues, the fast build equals a plain loop |
+| `test_supports.py` | pin and roller masks, $K_{ff}$ by hand |
 | `test_factor.py` | backend choice, shifted factors, singular and indefinite matrices refused, failures print nothing, one factor for many loads |
 | `test_solver.py` | chain answer by hand, reactions balance the forces, slanted spring, unstable systems are caught, all backends agree |
 | `test_spectrum.py` | exact eigenvalue formulas, rigid modes (3 in 2D, 6 in 3D), fixed end makes the chain stable, the square sways until braced, a big system on the sparse path |

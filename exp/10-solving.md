@@ -1,14 +1,14 @@
-# 10. Solving K u = f
+# 10. Solving Ku = f
 
 Builds on: `03-linear-systems.md`, `08-properties-of-k.md`, `09-supports-and-rank.md`.
 
 ## Intuition
 
-With supports in place we solve
+With supports in place we solve, on the free DOFs only:
 
-```
-K_ff u = f        (free DOFs only)
-```
+$$
+K_{ff}\, u = f
+$$
 
 The method is elimination from `03-linear-systems.md`, done in the smartest possible way: use the symmetry, skip the zeros, and catch an unstable structure on the way for free.
 
@@ -16,49 +16,49 @@ The method is elimination from `03-linear-systems.md`, done in the smartest poss
 
 ### Do not invert, factor
 
-Computing `K_ff⁻¹` is slow and inaccurate. Instead, split `K_ff` once into easy pieces.
+Computing $K_{ff}^{-1}$ is slow and inaccurate. Instead, split $K_{ff}$ once into easy pieces.
 
 **Cholesky factorization** → for a symmetric positive definite matrix:
 
-```
-K_ff = L Lᵀ        L is lower triangular (zeros above the diagonal)
-```
+$$
+K_{ff} = L L^\top \qquad L \text{ is lower triangular (zeros above the diagonal)}
+$$
 
-**Chain example** (`k = 1, 2, 3`, node 0 held):
+**Chain example** ($k = 1, 2, 3$, node 0 held):
 
-```
-         [  3  -2   0 ]                  [  1.732   0       0     ]
-K_ff  =  [ -2   5  -3 ]  = L Lᵀ,   L  =  [ -1.155   1.915   0     ]
-         [  0  -3   3 ]                  [  0      -1.567   0.739 ]
-```
+$$
+K_{ff} = \begin{bmatrix} 3 & -2 & 0 \cr -2 & 5 & -3 \cr 0 & -3 & 3 \end{bmatrix} = L L^\top,
+\qquad
+L = \begin{bmatrix} 1.732 & 0 & 0 \cr -1.155 & 1.915 & 0 \cr 0 & -1.567 & 0.739 \end{bmatrix}
+$$
 
 ### Triangular solves are easy
 
-With `L` in hand, `K_ff u = f` becomes two quick steps:
+With $L$ in hand, $K_{ff}\, u = f$ becomes two quick steps:
 
-1. **Forward** → solve `L y = f` from the top row down (each row has one new unknown)
-2. **Backward** → solve `Lᵀ u = y` from the bottom row up
+1. **Forward** → solve $L y = f$ from the top row down (each row has one new unknown)
+2. **Backward** → solve $L^\top u = y$ from the bottom row up
 
 Each step is just one division per row. The expensive part, factoring, is done once and can be reused for many force cases.
 
 ### The pivots are the stability test
 
-The squared diagonal of `L` gives the **pivots** of elimination (see `03-linear-systems.md`):
+The squared diagonal of $L$ gives the **pivots** of elimination (see `03-linear-systems.md`):
 
-```
-pivots = 3,  3.667,  0.545        (their product, 6, is the determinant)
-```
+$$
+\text{pivots} = 3,\ 3.667,\ 0.545 \qquad (3 \cdot 3.667 \cdot 0.545 = 6 = \det K_{ff})
+$$
 
-- **Cholesky only works when every pivot is positive** → exactly when `K_ff` is positive definite
+- **Cholesky only works when every pivot is positive** → exactly when $K_{ff}$ is positive definite
 - **A zero pivot** → singular → the structure can move freely
 
-**Free chain** (no support) → the pivots come out `1, 2, 3, 0`. The last one is zero: the slide from `09-supports-and-rank.md`, caught by the solver itself.
+**Free chain** (no support) → the pivots come out $1, 2, 3, 0$. The last one is zero: the slide from `09-supports-and-rank.md`, caught by the solver itself.
 
-**Rounding** → a true zero often comes out as `10⁻¹⁶` instead of `0`. So the rule is
+**Rounding** → a true zero often comes out as $10^{-16}$ instead of $0$. So the rule is
 
-```
-unstable  if  smallest pivot ≤ 10⁻¹⁰ × largest pivot
-```
+$$
+\text{unstable} \quad \text{if} \quad \text{smallest pivot} \leq 10^{-10} \cdot \text{largest pivot}
+$$
 
 (`PIVOT_TOL` in `src/sss/core/settings.py`). This is safe in both directions:
 
@@ -69,10 +69,10 @@ When the rule trips, the code raises `UnstableSystemError` instead of returning 
 
 ### Sparse factoring: fill in and ordering
 
-Factoring a sparse matrix can create new nonzeros in `L` where `K_ff` had zeros. This is **fill in**. The order in which DOFs are eliminated changes how much fill in appears, from a little to a disaster.
+Factoring a sparse matrix can create new nonzeros in $L$ where $K_{ff}$ had zeros. This is **fill in**. The order in which DOFs are eliminated changes how much fill in appears, from a little to a disaster.
 
 - **Fill reducing ordering** → reorder the DOFs first, eliminating nodes with few neighbours early (minimum degree ordering)
-- **Only half the matrix** → `K_ff` is symmetric, so a Cholesky factorization reads one triangle and stores only `L`
+- **Only half the matrix** → $K_{ff}$ is symmetric, so a Cholesky factorization reads one triangle and stores only $L$
 
 ### Three backends
 
@@ -86,17 +86,17 @@ Factoring a sparse matrix can create new nonzeros in `L` where `K_ff` had zeros.
 - **The sparse choice** → `SPARSE_SOLVER` in `settings.py`: `"auto"` picks CHOLMOD when it is installed
 - **Same stability test everywhere** → each backend refuses a matrix that is not positive definite
   - **Dense and CHOLMOD** → Cholesky stops by itself on a zero or negative pivot, plus the pivot ratio rule for rounding
-  - **CHOLMOD's `rcond`** → it reports `(smallest diagonal of L / largest diagonal of L)²`, which is exactly the pivot ratio
-  - **SuperLU** → the pivot ratio rule on the diagonal of its `U`
+  - **CHOLMOD's `rcond`** → it reports $\left(\dfrac{\min \operatorname{diag} L}{\max \operatorname{diag} L}\right)^2$, which is exactly the pivot ratio
+  - **SuperLU** → the pivot ratio rule on the diagonal of its $U$
 - **Tested** → every solver test runs on all three backends and checks they agree
 
 **One factor, many solves** → `factorize_spd` returns a ready solve function. Factor once, then solve for as many force cases as needed, each for the price of two triangular solves. The eigenvalue search in `11-modes-and-stability.md` uses the same function.
 
 ### After the solve
 
-- **Displacements** → the free DOFs get the answer, held DOFs stay `0`
-- **Reactions** → `K u - f` at held DOFs (see `09-supports-and-rank.md`)
-- **Energy** → `½ uᵀ K u` (see `12-energy.md`)
+- **Displacements** → the free DOFs get the answer, held DOFs stay $0$
+- **Reactions** → $Ku - f$ at held DOFs (see `09-supports-and-rank.md`)
+- **Energy** → $\tfrac{1}{2} u^\top K u$ (see `12-energy.md`)
 
 ## Code
 
@@ -115,13 +115,13 @@ except UnstableSystemError as error:
     print(error)  # the system is unstable: K is singular on the free DOFs, ...
 ```
 
-**Check by hand** → every spring in a chain carries the same 6 N, so they stretch `6/1 = 6`, `6/2 = 3`, `6/3 = 2`, and the nodes move `0, 6, 9, 11`.
+**Check by hand** → every spring in a chain carries the same 6 N, so they stretch $6/1 = 6$, $6/2 = 3$, $6/3 = 2$, and the nodes move $0, 6, 9, 11$.
 
 ## Speed
 
 `uv run scripts/benchmark_core.py`, braced square grids held along the bottom, best of 3 runs. **Before** is SuperLU, **after** is CHOLMOD:
 
-| Grid | DOFs | Build `K` | Solve before → after | Faster | 6 modes before → after | Faster |
+| Grid | DOFs | Build $K$ | Solve before → after | Faster | 6 modes before → after | Faster |
 |---|---|---|---|---|---|---|
 | 30 × 30 | 1,800 | 1.6 ms | 3.6 → 1.6 ms | 2.2× | 8.6 → 4.2 ms | 2.0× |
 | 60 × 60 | 7,200 | 5.3 ms | 19.0 → 12.2 ms | 1.6× | 37.5 → 26.4 ms | 1.4× |
@@ -130,11 +130,11 @@ except UnstableSystemError as error:
 
 - **Solve** → CHOLMOD is about 1.6× to 2.3× faster
 - **Modes gain less** → the eigenvalue search spends most of its time in its own iterations, the factorization is only one part of it
-- **Build `K`** → the same for both, it does not depend on the backend
+- **Build $K$** → the same for both, it does not depend on the backend
 
 ## Result
 
-- **Never invert** → factor once (`K_ff = L Lᵀ`), then two cheap triangular solves
+- **Never invert** → factor once ($K_{ff} = L L^\top$), then two cheap triangular solves
 - **Pivots** → all positive means stable, a (near) zero pivot raises `UnstableSystemError`
 - **Sparse** → fill reducing ordering keeps big solves fast
 - **Three backends** → dense for small, CHOLMOD for big, SuperLU as fallback, all tested to agree

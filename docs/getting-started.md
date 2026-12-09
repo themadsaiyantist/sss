@@ -30,6 +30,8 @@ How to set up the project and run everything. Every command goes through `uv`.
 | Check code style | `uv run ruff check` |
 | Fix code style | `uv run ruff check --fix` → `uv run ruff format` |
 | Compare SuperLU and CHOLMOD speed | `uv run scripts/benchmark_core.py` |
+| Run every code example in `exp/` | `uv run scripts/check_exp_examples.py exp` |
+| Check GitHub renders all math in `exp/` | `uv run scripts/check_math_render.py exp` |
 | Add a library | `uv add <name>` |
 | Add a dev tool | `uv add --dev <name>` |
 

@@ -63,6 +63,19 @@ Images and other visuals are described in `<>` inside the Markdown until the rea
 - **Real numbers** → every example number comes from running the project's code
 - **Runnable** → every Python block in `exp/` must run as is
 - **Map** → `exp/index.md` holds the reading order, the term lookup and the symbol table
+- **Checks before commit** → `uv run scripts/check_exp_examples.py exp` and `uv run scripts/check_math_render.py exp` both pass
+
+## LaTeX in Markdown (hard rule)
+
+GitHub mangles some LaTeX silently (see `LEARNED.md`). In every Markdown file:
+
+- **Inline** → `$...$` only for simple math: no `&`, no matrices, no row breaks
+- **Display** → `$$` on its own line, math, `$$` on its own line
+- **Row breaks** → `\cr`, never `\\`
+- **Inside `$$`** → no blank lines, no line holding only an operator like `=` or `+`
+- **Labels under math** → `\underset{label}{...}`, never `\underbrace{...}_{...}`
+- **Tables** → no `|` inside math, use `\lvert` and `\rVert` style commands
+- **Spacing** → never `\;` (it holds a semicolon), use `\,` or `\quad`
 
 ## Teaching style (hard rule)
 

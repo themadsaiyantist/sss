@@ -236,3 +236,6 @@ Grouped by date, newest date at the bottom.
 - Phase 10 added → edge cases in 2D and 3D, last before the conclusion, started only when the user says so
 - rule added: every `PERM.md` need is also asked for in the **Next** section of the chat reply
 - rule changed: Claude commits and pushes every meaningful change without asking
+- `exp/` math converted to LaTeX, checked through GitHub's own renderer, all 14 files pass
+- first `LEARNED.md` entry: GitHub silently mangles some LaTeX, fixed with `\cr` row breaks and a render check script
+- new scripts: `check_exp_examples.py`, `check_math_render.py`

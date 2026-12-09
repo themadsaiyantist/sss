@@ -19,7 +19,9 @@ sss/
 ├── figures/              → images and animations made by the code
 ├── report/               → PDF content as Markdown
 ├── scripts/              → scripts that make figures and results
-│   └── benchmark_core.py
+│   ├── benchmark_core.py      → SuperLU vs CHOLMOD timing
+│   ├── check_exp_examples.py  → runs every code example in a Markdown folder
+│   └── check_math_render.py   → checks GitHub renders all LaTeX in a Markdown folder
 ├── slides/               → slide content as Markdown
 ├── src/
 │   └── sss/              → the Python package

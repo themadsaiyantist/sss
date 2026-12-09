@@ -13,77 +13,84 @@ For a structure, these special directions are its natural shapes of bending and 
 
 ## Picture
 
-```
-A = [[2, 1], [1, 2]]
+With
 
-(1, 0)  →  (2, 1)     turned: not special
-(1, 1)  →  (3, 3)     same direction, 3 times longer: eigenvector, eigenvalue 3
-(1, -1) →  (1, -1)    same direction, same length: eigenvector, eigenvalue 1
-```
+$$
+A = \begin{bmatrix} 2 & 1 \cr 1 & 2 \end{bmatrix}
+$$
+
+| In | Out | What happened |
+|---|---|---|
+| $(1, 0)$ | $(2, 1)$ | turned: not special |
+| $(1, 1)$ | $(3, 3)$ | same direction, 3 times longer: eigenvector, eigenvalue $3$ |
+| $(1, -1)$ | $(1, -1)$ | same direction, same length: eigenvector, eigenvalue $1$ |
 
 ## Math
 
 ### The equation
 
-```
-A v = λ v        (v not zero)
-```
+$$
+A v = \lambda v \qquad (v \neq 0)
+$$
 
-`v` is the eigenvector, `λ` (lambda) is the eigenvalue.
+$v$ is the eigenvector, $\lambda$ (lambda) is the eigenvalue.
 
 ### Zero eigenvalue means singular
 
-If `λ = 0` then `A v = 0`: the vector `v` is in the null space (see `03-linear-systems.md`). So:
+If $\lambda = 0$ then $A v = 0$: the vector $v$ is in the null space (see `03-linear-systems.md`). So:
 
-- **A has an eigenvalue 0** ⟺ **A is singular**
-- **For a symmetric matrix** → the number of zero eigenvalues equals `size - rank`
+- **$A$ has an eigenvalue $0$** ⟺ **$A$ is singular**
+- **For a symmetric matrix** → the number of zero eigenvalues equals size minus rank
 
 ### Symmetric matrices are the friendly kind
 
-For a symmetric matrix (and `K` is one):
+For a symmetric matrix (and $K$ is one):
 
 1. **All eigenvalues are real numbers**
 2. **Eigenvectors of different eigenvalues are perpendicular** (their dot product is 0)
-3. **There is a full set** → an `n × n` matrix has `n` of them, and they can be scaled to length 1
+3. **There is a full set** → an $n \times n$ matrix has $n$ of them, and they can be scaled to length 1
 
-So any vector `x` can be split into eigenvector parts:
+So any vector $x$ can be split into eigenvector parts:
 
-```
-x = c1 v1 + c2 v2 + ... + cn vn        with ci = vi · x
-```
+$$
+x = c_1 v_1 + c_2 v_2 + \dots + c_n v_n
+\qquad \text{with} \qquad c_i = v_i \cdot x
+$$
 
 and the matrix acts on each part on its own:
 
-```
-A x = λ1 c1 v1 + λ2 c2 v2 + ... + λn cn vn
-```
+$$
+A x = \lambda_1 c_1 v_1 + \lambda_2 c_2 v_2 + \dots + \lambda_n c_n v_n
+$$
 
 **In words** → split into special directions → stretch each one by its eigenvalue → add back up.
 
 ### Quadratic form
 
-For a vector `x`, the number `xᵀ A x` is the **quadratic form** of `A`.
+For a vector $x$, the number $x^\top A x$ is the **quadratic form** of $A$.
 
-```
-A = [[2, 1], [1, 2]],  x = (x, y)
-
-xᵀ A x = 2x² + 2xy + 2y²
-```
+$$
+A = \begin{bmatrix} 2 & 1 \cr 1 & 2 \end{bmatrix},
+\quad
+x = \begin{bmatrix} x \cr y \end{bmatrix}
+\qquad \Longrightarrow \qquad
+x^\top A x = 2x^2 + 2xy + 2y^2
+$$
 
 With the eigenvector split it becomes a clean sum:
 
-```
-xᵀ A x = λ1 c1² + λ2 c2² + ... + λn cn²
-```
+$$
+x^\top A x = \lambda_1 c_1^2 + \lambda_2 c_2^2 + \dots + \lambda_n c_n^2
+$$
 
-Every `ci²` is zero or positive, so **the signs of the eigenvalues decide the sign of the quadratic form**.
+Every $c_i^2$ is zero or positive, so **the signs of the eigenvalues decide the sign of the quadratic form**.
 
 ### Positive definite and semidefinite
 
 | Name | Quadratic form | Eigenvalues |
 |---|---|---|
-| **Positive definite** | `xᵀ A x > 0` for every nonzero `x` | all `> 0` |
-| **Positive semidefinite** | `xᵀ A x ≥ 0` for every `x` | all `≥ 0`, some may be `0` |
+| **Positive definite** | $x^\top A x > 0$ for every nonzero $x$ | all $> 0$ |
+| **Positive semidefinite** | $x^\top A x \geq 0$ for every $x$ | all $\geq 0$, some may be $0$ |
 
 ### The bowl picture
 
@@ -122,5 +129,5 @@ How the computer finds eigenvalues of huge matrices is explained in `11-modes-an
 - **Eigenvector** → a direction the matrix only stretches, **eigenvalue** → by how much
 - **Zero eigenvalue** → singular
 - **Symmetric matrix** → real eigenvalues, perpendicular eigenvectors, a full set
-- **Quadratic form** → `xᵀ A x`, its sign set by the eigenvalues
+- **Quadratic form** → $x^\top A x$, its sign set by the eigenvalues
 - **Positive definite** → all eigenvalues positive → a bowl with one bottom
